@@ -1,57 +1,21 @@
-# Welcome to your Expo app 👋
+# TAP app (Expo SDK 58)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
-
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+The mobile app for TAP — Talent Access Platform. See the workspace README one level up for running the API.
 
 ```bash
-npm run reset-project
+cp .env.example .env     # EXPO_PUBLIC_API_URL
+npm install
+npx expo start
+npx tsc --noEmit && npx expo lint
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## What's in it
 
-### Other setup steps
+- **Casting Board** — open calls across film, TV, OTT, music, modelling, theatre and ads; search and filter; apply with a note.
+- **Talent** — artist directory with category/gender filters; full profiles with portfolio contact sheet, showreel and contact details (visible to casting accounts).
+- **Academy** — courses, workshops and masterclasses from the three houses; reserve or cancel a seat.
+- **Me** — artists: profile completeness, applications with status, portfolio uploads. Casting: company details, posted calls, applicants (shortlist / select / pass).
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Structure
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
-# TAP
+Routes live in `src/app` (Expo Router), design-system primitives in `src/components/ui`, data hooks per domain in `src/features/*/api.ts`. Design rules: `../.claude/skills/tap-ui-design/SKILL.md`.
